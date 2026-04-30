@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 AgriSense AI - Smart Farming Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #a5d6a7);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px;
+            color: #2e7d32;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #4caf50;
+        }
+        
+        .chat-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #c8e6c9;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            border-color: #4caf50;
+        }
+        
+        button {
+            padding: 15px 25px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #388e3c;
+        }
+        
+        .answer-box {
+            background: #f1f8e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 60px;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .quick-btn {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-btn:hover {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 AgriSense AI</h1>
+            <p>Smart Farming Assistant for Uganda</p>
+        </div>
+        
+        <div class="chat-box">
+            <div class="input-group">
+                <input type="text" id="question" placeholder="Ask your farming question..." onkeypress="if(event.key==='Enter') askAI()">
+                <button onclick="askAI()">Ask 🌱</button>
+            </div>
+            
+            <div class="answer-box" id="answer">
+                👋 Hello farmer! Ask me about maize, cassava, coffee, beans, or bananas.
+            </div>
+            
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="quickAsk('How do I grow maize?')">🌽 Maize</button>
+                <button class="quick-btn" onclick="quickAsk('How do I grow cassava?')">🥔 Cassava</button>
+                <button class="quick-btn" onclick="quickAsk('How do I grow coffee?')">☕ Coffee</button>
+                <button class="quick-btn" onclick="quickAsk('How do I grow beans?')">🫘 Beans</button>
+                <button class="quick-btn" onclick="quickAsk('How do I grow bananas?')">🍌 Bananas</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🌍 Built for African Farmers | AgriSense AI © 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        async function askAI() {
+            let question = document.getElementById("question").value;
+            if (!question) return;
+            
+            document.getElementById("answer").innerHTML = "🤔 Thinking...";
+            
+            try {
+                let url = "http://127.0.0.1:8000/chat?question=" + encodeURIComponent(question);
+                let response = await fetch(url);
+                let data = await response.json();
+                document.getElementById("answer").innerHTML = "🌱 " + data.answer;
+            } catch (error) {
+                document.getElementById("answer").innerHTML = "❌ Cannot connect to server. Make sure it's running!";
+            }
+            
+            document.getElementById("question").value = "";
+        }
+        
+        function quickAsk(question) {
+            document.getElementById("question").value = question;
+            askAI();
+        }
+    </script>
+</body>
+</html>
