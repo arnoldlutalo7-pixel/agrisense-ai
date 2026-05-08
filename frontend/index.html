@@ -162,7 +162,7 @@
             document.getElementById("answer").innerHTML = "🤔 Thinking...";
             
             try {
-                let url = "http://127.0.0.1:8000/chat?question=" + encodeURIComponent(question);
+                let url = "https://agrisense-ai-62az.onrender.com/chat?question=" + encodeURIComponent(question);
                 let response = await fetch(url);
                 let data = await response.json();
                 document.getElementById("answer").innerHTML = "🌱 " + data.answer;
